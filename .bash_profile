@@ -50,21 +50,21 @@ distrobox_export_remove() {
 }
 
 # Arch search and update
-#searchpkg() {
-#  echo "=== Pacman ==="
-#  pacman -Ss "$1" | grep -w "$1"
-#  echo "=== Paru ==="
-#  paru -Ss "$1" | grep -w "$1"
-#}
+searchpkg() {
+  echo "=== Pacman ==="
+  pacman -Ss "$1" | grep -w "$1"
+  echo "=== Paru ==="
+  paru -Ss "$1" | grep -w "$1"
+}
 
-#update() {
-#  echo "=== Pacman ==="
-#  sudo pacman -Syu
-#  echo "=== Paru ==="
-#  paru -Sua
-#  echo "=== flatpak ==="
-#  flatpak update
-#}
+update() {
+  echo "=== Pacman ==="
+  sudo pacman -Syu
+  echo "=== Paru ==="
+  paru -Sua
+  echo "=== flatpak ==="
+  flatpak update
+}
 
 # File and Directory fuzzy search
 fd_dir() {

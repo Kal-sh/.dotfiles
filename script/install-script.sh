@@ -87,8 +87,8 @@ arch | cachyos)
   # AUR packages via paru (preinstalled as you said)
   aur_apps=(
     ulauncher
-    opencode-bin
-    gnome-shell-pomodoro
+   # opencode-bin
+   # gnome-shell-pomodoro
   )
 
   for aur_app in "${aur_apps[@]}"; do

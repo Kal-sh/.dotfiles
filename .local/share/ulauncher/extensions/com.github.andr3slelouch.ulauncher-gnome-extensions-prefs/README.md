@@ -1,1 +1,0 @@
-ulauncher-gnome-extensions-prefs

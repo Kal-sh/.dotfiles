@@ -112,7 +112,8 @@ alias untar='tar -zxvf'
 # ─────────────────────────────────────────
 
 # Editors
-alias e="vim"
+alias e="bat"
+alias v="vim"
 alias n="nvim"
 
 # Tmux

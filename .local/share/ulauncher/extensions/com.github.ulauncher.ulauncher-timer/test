@@ -1,3 +1,0 @@
-#!/bin/bash
-
-eval "PYTHONPATH=`pwd` py.test --pep8 $@"

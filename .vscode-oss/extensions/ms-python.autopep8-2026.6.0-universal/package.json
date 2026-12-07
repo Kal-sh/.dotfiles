@@ -1,0 +1,213 @@
+{
+	"name": "autopep8",
+	"displayName": "autopep8",
+	"description": "%extension.description%",
+	"version": "2026.6.0",
+	"preview": true,
+	"serverInfo": {
+		"name": "autopep8",
+		"module": "autopep8"
+	},
+	"publisher": "ms-python",
+	"license": "MIT",
+	"homepage": "https://github.com/Microsoft/vscode-autopep8",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/microsoft/vscode-autopep8.git"
+	},
+	"bugs": {
+		"url": "https://github.com/Microsoft/vscode-autopep8/issues"
+	},
+	"icon": "icon.png",
+	"galleryBanner": {
+		"color": "#1e415e",
+		"theme": "dark"
+	},
+	"keywords": [
+		"python",
+		"formatting",
+		"autopep8"
+	],
+	"engines": {
+		"vscode": "^1.74.0"
+	},
+	"categories": [
+		"Programming Languages",
+		"Formatters"
+	],
+	"extensionDependencies": [
+		"ms-python.python"
+	],
+	"capabilities": {
+		"virtualWorkspaces": {
+			"supported": false,
+			"description": "Virtual Workspaces are not supported with Autopep8 formatter."
+		}
+	},
+	"activationEvents": [
+		"onLanguage:python",
+		"workspaceContains:pyproject.toml",
+		"workspaceContains:setup.cfg",
+		"workspaceContains:tox.ini",
+		"workspaceContains:.pep8",
+		"workspaceContains:.flake8"
+	],
+	"main": "./dist/extension.js",
+	"l10n": "./l10n",
+	"scripts": {
+		"setup": "node ./build/setup.js",
+		"setup:msft": "node ./build/setup-msft.js",
+		"setup:msft-registry": "node ./build/setup-npm-registry.js",
+		"ci:msft": "node ./build/setup-npm-registry.js --ci",
+		"setup-hooks": "node ./build/setup-hooks.js",
+		"normalize-lockfile": "node ./build/normalize-package-lock.js",
+		"test:setup": "node --test ./build/setup.test.js ./build/setup-npm-registry.test.js ./build/normalize-package-lock.test.js",
+		"vscode:prepublish": "npm run package",
+		"compile": "webpack",
+		"watch": "webpack --watch",
+		"package": "webpack --mode production --devtool hidden-source-map",
+		"compile-tests": "tsc -p . --outDir out",
+		"watch-tests": "tsc -p . -w --outDir out",
+		"pretest": "npm run compile-tests && npm run compile && npm run lint",
+		"lint": "eslint src \"build/setup*.js\" \"build/normalize-package-lock*.js\"",
+		"format-check": "prettier --check src/**/*.ts build/**/*.yml .github/**/*.yml \"build/setup*.js\" \"build/normalize-package-lock*.js\" build/package-feeds.json",
+		"fix-format": "prettier --write src/**/*.ts build/**/*.yml .github/**/*.yml \"build/setup*.js\" \"build/normalize-package-lock*.js\" build/package-feeds.json",
+		"test": "node ./out/test/runTest.js",
+		"vsce-package": "vsce package -o autopep8.vsix",
+		"vsce-package-pre": "vsce package --pre-release -o autopep8.vsix"
+	},
+	"contributes": {
+		"languages": [
+			{
+				"filenames": [
+					"pyproject.toml"
+				],
+				"id": "toml"
+			},
+			{
+				"filenames": [
+					"setup.cfg",
+					"tox.ini",
+					".pep8",
+					".flake8"
+				],
+				"id": "ini"
+			}
+		],
+		"configuration": {
+			"properties": {
+				"autopep8.args": {
+					"default": [],
+					"markdownDescription": "%settings.args.description%",
+					"items": {
+						"type": "string"
+					},
+					"scope": "resource",
+					"type": "array"
+				},
+				"autopep8.cwd": {
+					"default": "${workspaceFolder}",
+					"markdownDescription": "%settings.cwd.description%",
+					"scope": "resource",
+					"type": "string",
+					"examples": [
+						"${workspaceFolder}/src",
+						"${fileDirname}"
+					]
+				},
+				"autopep8.path": {
+					"default": [],
+					"markdownDescription": "%settings.path.description%",
+					"scope": "resource",
+					"items": {
+						"type": "string"
+					},
+					"type": "array",
+					"examples": [
+						[
+							"~/global_env/autopep8"
+						],
+						[
+							"~/.env/python",
+							"-m",
+							"autopep8"
+						]
+					]
+				},
+				"autopep8.importStrategy": {
+					"default": "useBundled",
+					"markdownDescription": "%settings.importStrategy.description%",
+					"enum": [
+						"useBundled",
+						"fromEnvironment"
+					],
+					"markdownEnumDescriptions": [
+						"%settings.importStrategy.useBundled.description%",
+						"%settings.importStrategy.fromEnvironment.description%"
+					],
+					"scope": "resource",
+					"type": "string"
+				},
+				"autopep8.interpreter": {
+					"default": [],
+					"markdownDescription": "%settings.interpreter.description%",
+					"scope": "resource",
+					"items": {
+						"type": "string"
+					},
+					"type": "array"
+				},
+				"autopep8.showNotifications": {
+					"default": "off",
+					"markdownDescription": "%settings.showNotifications.description%",
+					"enum": [
+						"off",
+						"onError",
+						"onWarning",
+						"always"
+					],
+					"markdownEnumDescriptions": [
+						"%settings.showNotifications.off.description%",
+						"%settings.showNotifications.onError.description%",
+						"%settings.showNotifications.onWarning.description%",
+						"%settings.showNotifications.always.description%"
+					],
+					"scope": "machine",
+					"type": "string"
+				}
+			}
+		},
+		"commands": [
+			{
+				"title": "%command.restartServer%",
+				"category": "autopep8",
+				"command": "autopep8.restart"
+			}
+		]
+	},
+	"dependencies": {
+		"fs-extra": "^11.4.1",
+		"vscode-languageclient": "^9.0.1"
+	},
+	"devDependencies": {
+		"@types/fs-extra": "^11.0.4",
+		"@types/node": "22.x",
+		"@types/vscode": "^1.74.0",
+		"@typescript-eslint/eslint-plugin": "^8.72.1",
+		"@typescript-eslint/parser": "^8.65.0",
+		"@vscode/test-electron": "^3.1.0",
+		"@vscode/vsce": "^4.0.0",
+		"eslint": "^10.13.0",
+		"glob": "^13.0.6",
+		"prettier": "^3.9.10",
+		"ts-loader": "^9.6.2",
+		"typescript": "6.0.3",
+		"webpack": "^5.112.2",
+		"webpack-cli": "^7.2.3"
+	},
+	"__metadata": {
+		"installedTimestamp": 1796608096967,
+		"targetPlatform": "universal",
+		"size": 2925047
+	}
+}
