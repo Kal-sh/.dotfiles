@@ -40,7 +40,6 @@ EXPORT_BINS=(
   zoxide
   lazygit
   opencode
-  tealdeer
 )
 
 echo "📦 Checking if distrobox exists..."

@@ -127,7 +127,7 @@ alias tta="tmux a -t"
 # ─────────────────────────────────────────
 
 # System Monitors & Tools
-alias bp="bpytop"
+alias bp="btop"
 alias nc="ncdu"
 alias psmem='ps auxf | sort -nr -k 4'
 alias psmem10='ps auxf | sort -nr -k 4 | head -10'

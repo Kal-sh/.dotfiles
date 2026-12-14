@@ -4,3 +4,7 @@
 
 [alias]
 	global-status = "!f() { find ~/Documents/Github ~/.dotfiles -type d -name \".git\" | while read dir; do echo \"Checking status in $dir\"; (cd \"$dir/..\" && git status); done }; f"
+[credential]
+	helper = store
+[core]
+	sshCommand = ssh -i ~/.ssh/github_personal -o IdentitiesOnly=yes

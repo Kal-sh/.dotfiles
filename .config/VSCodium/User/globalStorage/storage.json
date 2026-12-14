@@ -4,7 +4,11 @@
     "telemetry.devDeviceId": "691b7340-7cd6-4000-9c9b-02fdca4e768f",
     "backupWorkspaces": {
         "workspaces": [],
-        "folders": [],
+        "folders": [
+            {
+                "folderUri": "file:///home/kal/Documents/Github"
+            }
+        ],
         "emptyWindows": [
             {
                 "backupFolder": "1796608087541"
@@ -13,44 +17,45 @@
     },
     "windowControlHeight": 35,
     "profileAssociations": {
-        "workspaces": {},
+        "workspaces": {
+            "file:///home/kal/Documents/Github": "__default__profile__"
+        },
         "emptyWindows": {
             "1796608087541": "__default__profile__"
         }
     },
     "theme": "vs-dark",
-    "themeBackground": "#121314",
+    "themeBackground": "#111422",
     "windowSplash": {
         "zoomLevel": 0,
         "baseTheme": "vs-dark",
         "colorInfo": {
-            "foreground": "#bfbfbf",
-            "background": "#121314",
-            "editorBackground": "#121314",
-            "titleBarBackground": "#191a1b",
-            "titleBarInactiveBackground": "#121314",
-            "titleBarBorder": "#2a2b2c",
-            "activityBarBackground": "#191a1b",
-            "activityBarBorder": "#2a2b2c",
-            "modernActivityBarBackground": "#191a1b",
-            "modernActivityBarInactiveBackground": "#191a1b",
-            "modernActivityBarBorder": "#252526",
-            "modernPanelBorder": "#2a2b2c",
-            "modernUIShellBackground": "#191a1b",
-            "modernUIInactiveShellBackground": "#121314",
-            "sideBarBackground": "#191a1b",
-            "sideBarBorder": "#2a2b2c",
-            "panelBackground": "#191a1b",
-            "editorGroupBorder": "rgba(255, 255, 255, 0.09)",
-            "editorBorder": "#2a2b2c",
-            "surfaceBackground": "#191a1b",
-            "surfaceBorder": "#2a2b2c",
-            "agentsPanelBackground": "#191a1b",
-            "agentsPanelBorder": "#2a2b2c",
-            "statusBarBackground": "#191a1b",
-            "statusBarInactiveBackground": "#121314",
-            "statusBarBorder": "#2a2b2c",
-            "statusBarNoFolderBackground": "#191a1b"
+            "foreground": "#9aa2cb",
+            "background": "#111422",
+            "editorBackground": "#111422",
+            "titleBarBackground": "#080a11",
+            "titleBarInactiveBackground": "#080a11",
+            "titleBarBorder": "#07080e",
+            "activityBarBackground": "#0d101b",
+            "activityBarBorder": "#07080e",
+            "modernActivityBarBackground": "#0d101b",
+            "modernActivityBarInactiveBackground": "#0d101b",
+            "modernActivityBarBorder": "#222535",
+            "modernPanelBorder": "#222535",
+            "modernUIShellBackground": "#080a11",
+            "modernUIInactiveShellBackground": "#080a11",
+            "sideBarBackground": "#0d101b",
+            "sideBarBorder": "#07080e",
+            "panelBackground": "#0f121e",
+            "editorGroupBorder": "#07080e",
+            "editorBorder": "#222535",
+            "surfaceBackground": "#0d101b",
+            "surfaceBorder": "#222535",
+            "agentsPanelBackground": "#0d101b",
+            "agentsPanelBorder": "rgba(154, 162, 203, 0.15)",
+            "statusBarBackground": "#111422",
+            "statusBarBorder": "#07080e",
+            "statusBarNoFolderBackground": "#0d101b"
         },
         "layoutInfo": {
             "sideBarSide": "left",
@@ -67,15 +72,28 @@
     },
     "windowsState": {
         "lastActiveWindow": {
-            "backupPath": "/home/kal/.config/VSCodium/Backups/1796608087541",
+            "folder": "file:///home/kal/Documents/Github",
+            "backupPath": "/home/kal/.config/VSCodium/Backups/b6039a05436c62b16e374aeb16bab96d",
             "uiState": {
                 "mode": 1,
                 "x": 10,
                 "y": 10,
-                "width": 1914,
-                "height": 1038
+                "width": 1920,
+                "height": 1044
             }
         },
         "openedWindows": []
+    },
+    "windowSplashWorkspaceOverride": {
+        "layoutInfo": {
+            "sideBarWidth": 239,
+            "auxiliaryBarWidth": 300,
+            "workspaces": {
+                "9672bcbd17a24c139fed7b21a3bd21ee": {
+                    "sideBarVisible": true,
+                    "auxiliaryBarVisible": false
+                }
+            }
+        }
     }
 }
